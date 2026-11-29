@@ -35,6 +35,11 @@ Most sequence models are trained offline with backpropagation through time and a
 ```
 Invariants: predictions are a probability distribution; the prediction for `o_t` is made before `o_t` influences state; given a seed, training is bit-for-bit reproducible.
 
+## Screenshots
+![After training, a wrong note spikes surprise and is highlighted red](docs/spike.png)
+
+![Empty state](docs/empty.png)
+
 ## Setup
 Prerequisites: a stable Rust toolchain.
 ```
@@ -45,6 +50,8 @@ cargo build --release --lib --target wasm32-unknown-unknown  # browser module
 node tests-js/parity.mjs  # wasm == native check
 cd web && npm ci && npm run dev    # web app (builds the wasm, then Vite)
 cd web && npm test && npm run build  # unit tests, static dist/
+cd web && npm run e2e   # browser e2e (playwright-core + system Chromium; CHROME=/path to override)
+cd web && node e2e/e2e.mjs --shots ../docs  # regenerate README screenshots
 ```
 
 ## Demo
@@ -78,9 +85,9 @@ Native release build: ~300k symbols/s single-level, ~260k two-level (hidden 24, 
 - [x] Surprise timeline canvas, dream mode, Pages workflow
 - [x] Hierarchical (two-level) model with UI toggle
 - [x] Benchmark with CI budget, theme toggle, keyboard shortcuts, mobile tweaks
-- [ ] Playwright e2e (needs a browser; not yet)
+- [x] Browser e2e (train, break pattern -> spike, dream, mobile overflow), run from check.sh when a browser exists
 - [x] Save/load model JSON (exact round trip), Lullaby and Random presets
-- [ ] README screenshots, v0.1.0 release notes
+- [x] README screenshots, v0.1.0 release notes ([RELEASE_NOTES.md](RELEASE_NOTES.md))
 
 ## License
 MIT. See [LICENSE](LICENSE).

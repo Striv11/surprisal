@@ -56,3 +56,11 @@ Newest entries at the bottom. Each entry records what actually changed, what was
 - Learned: the wasm grew from ~31 KB to ~71 KB, mostly from f64 parsing/number formatting pulled in by the JSON code. Still under the 100 KB budget; a bit-pattern-only parser would shrink it if needed.
 - Not verified: Save/Load buttons in a real browser (no browser here; web typecheck was skipped because `web/node_modules` is absent, tests ran with node directly).
 - Next: README screenshots and v0.1.0 notes once a browser is available; Playwright e2e from Day 6.
+
+## 2026-11-29 (Day 8)
+- A browser (system Chromium) is available now, so I closed the Day 6/7 gaps. Added `web/e2e/e2e.mjs` (playwright-core, devDependency; uses the system browser, no download): trains, checks surprise falls, breaks the pattern with a wrong note and asserts the last notes are flagged as anomalies, dreams 16 valid notes, and checks there is no horizontal overflow at 375px. `check.sh` runs it when a browser is found.
+- First real look at the UI found a bug: expectation bars never showed a fill (the `.fill` span was inline, so its width/height were ignored). Fixed with `display:block`; also fixed the oversized two-level checkbox spacing. Unit tests and typecheck could never have caught this.
+- README now has screenshots (`docs/`, regenerated via `node e2e/e2e.mjs --shots ../docs`) and `RELEASE_NOTES.md` has v0.1.0 notes. PLAN rows 6 and 7 are complete.
+- Learned: the first symbol of an untrained stream is legitimately flagged as an anomaly, so the e2e only asserts on the familiar tail.
+- Not done: the Pages workflow does not run the e2e; the theme button slightly overlaps the first card in the screenshot; I did not create the git tag (the wrapper pushes commits only).
+- Next: stretch items (learn-rate/precision sliders with live free-energy readout, MIDI/audio dream playback); small layout polish of the theme button.
